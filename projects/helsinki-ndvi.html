@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Summer vegetation in Helsinki, 2018 vs 2025 – Max Åkerblom</title>
+  <meta name="description" content="Sentinel-2 NDVI analysis in R comparing summer vegetation in Helsinki in the 2018 drought summer and in 2025.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-name" href="../index.html">Max Åkerblom</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html#projects" aria-current="page">Projects</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap project-head">
+      <div>
+        <p class="breadcrumb"><a href="../index.html#projects">Projects</a></p>
+        <h1>Summer vegetation in Helsinki, 2018 vs 2025</h1>
+        <p class="lead">Comparing how green Helsinki was in the 2018 drought summer and in summer 2025 with Sentinel-2 NDVI, and locating where vegetation was gained or lost.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Study area</dt><dd>Helsinki municipality, 207 km² of land</dd></div>
+        <div><dt>Method</dt><dd>Median summer NDVI composites (June–August) and their difference</dd></div>
+        <div><dt>Tools</dt><dd>R: terra, sf, rstac, ggplot2. Claude (Anthropic) as an AI assistant</dd></div>
+        <div><dt>Data</dt><dd>Copernicus Sentinel-2 Level-2A, Statistics Finland</dd></div>
+        <div><dt>Code</dt><dd><a href="https://github.com/makerblom/helsinki-ndvi">github.com/makerblom/helsinki-ndvi</a></dd></div>
+      </dl>
+    </div>
+
+    <!-- Map viewer: buttons switch the map image -->
+    <section class="wrap map-viewer" aria-label="Maps">
+      <div class="map-switch" role="tablist" aria-label="Choose a map">
+        <button type="button" role="tab" aria-selected="true" aria-controls="map-panel" data-map="change">Change</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="map-panel" data-map="y2018">2018</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="map-panel" data-map="y2025">2025</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="map-panel" data-map="pair">Side by side</button>
+      </div>
+      <figure class="map-frame" id="map-panel" role="tabpanel">
+        <img id="map-image"
+             src="../assets/img/helsinki-ndvi/helsinki_ndvi_change.jpg"
+             alt="Map of the change in summer NDVI in Helsinki from 2018 to 2025. Most of the city is slightly greener; fields in Haltiala and Viikki are much greener, and Ilmasillantie and Teininpuisto show loss."
+             width="1800" height="1440">
+        <figcaption>
+          <span id="map-caption">Change in summer NDVI, 2025 minus 2018. Green: greener in 2025. Brown: less vegetation.</span>
+          <a id="map-full" href="../assets/img/helsinki-ndvi/helsinki_ndvi_change_full.jpg" target="_blank" rel="noopener">View full resolution</a>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="section" aria-labelledby="results-title">
+      <div class="wrap">
+        <h2 id="results-title">Key results</h2>
+        <dl class="results">
+          <div><dt>0.61 → 0.67</dt><dd>median summer NDVI of Helsinki's land, 2018 to 2025</dd></div>
+          <div><dt>14.8%</dt><dd>of the land is clearly greener in 2025 (ΔNDVI above +0.1, 30.6 km²)</dd></div>
+          <div><dt>4.7%</dt><dd>is clearly less green (ΔNDVI below −0.1, 9.7 km²)</dd></div>
+          <div><dt>25 / 24</dt><dd>acquisition dates used in 2018 and 2025</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="approach-title">
+      <div class="wrap prose-grid">
+        <h2 id="approach-title">Approach</h2>
+        <div>
+          <p>Summer 2018 was exceptionally hot and dry in Finland, so it makes a clear baseline for comparison. Both summers were analysed in the same way, with the same months, so that the difference reflects the years and not the season.</p>
+          <ul>
+            <li><strong>Every usable scene.</strong> All Sentinel-2 Level-2A scenes over Helsinki from June to August with at most 50% tile cloud cover were found through the Earth Search STAC API and read directly as Cloud-Optimized GeoTIFFs, only the Helsinki window of each.</li>
+            <li><strong>Per-pixel cloud masking.</strong> Clouds, cloud shadows and snow were removed with the Scene Classification Layer, so partly cloudy days still contributed their clear pixels.</li>
+            <li><strong>Consistent reflectance.</strong> Products from processing baseline 04.00 onwards carry a +1000 offset. It was handled per scene, and the red reflectance of vegetation was checked in every scene to confirm both years are on the same scale.</li>
+            <li><strong>Median composites.</strong> NDVI was resampled to a 10 m grid in ETRS-TM35FIN, and each summer was summarised as the per-pixel median of its clear observations (typically 12 in 2018 and 16 in 2025). Water was masked with the SCL water class.</li>
+          </ul>
+          <p>The change map is the 2025 composite minus the 2018 composite.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="findings-title">
+      <div class="wrap prose-grid">
+        <h2 id="findings-title">Where vegetation changed</h2>
+        <div>
+          <div class="table-scroll">
+            <table>
+              <caption>Largest clusters of change, checked against true-colour Sentinel-2 images</caption>
+              <thead>
+                <tr><th scope="col">Place</th><th scope="col">Change</th><th scope="col">Explanation</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Haltiala fields</th><td>Gain</td><td>Fields and meadows react most strongly to drought; consistent with the <a href="https://en.ilmatieteenlaitos.fi/press-release/656561883">record-warm 2018 summer</a></td></tr>
+                <tr><th scope="row">Viikki fields</th><td>Gain</td><td>As above</td></tr>
+                <tr><th scope="row">Ilmasillantie</th><td>Loss</td><td>New built-up area where there was vegetation in 2018</td></tr>
+                <tr><th scope="row">Teininpuisto</th><td>Loss</td><td>New built-up area where there was vegetation in 2018</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The map therefore shows two signals: a broad, mild greening across the city after the drought year, and sharp, local losses where vegetation was replaced by construction.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="learned-title">
+      <div class="wrap two-col">
+        <div>
+          <h2 id="learned-title">What I learned</h2>
+          <!-- EDIT: rewrite these in your own words -->
+          <ul>
+            <li><strong>Automating data access in R.</strong> Instead of searching and downloading scenes by hand, I wanted to learn a way to automate it. The scripts search the Sentinel-2 archive through a STAC API, read only the Helsinki part of each scene and mask clouds per pixel, so every usable acquisition (25 dates in 2018, 24 in 2025) goes into the analysis.</li>
+            <li><strong>Read the processing metadata.</strong> The +1000 offset in newer products would have shown up as a false loss of vegetation across the whole city.</li>
+            <li><strong>Verify change against imagery.</strong> Checking the largest clusters against true-colour images corrected one of my first guesses about what the map showed.</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Limitations</h2>
+          <ul>
+            <li>Two summers mix weather and land-use change, and NDVI alone cannot always separate them.</li>
+            <li>The SCL cloud mask is not perfect; the median reduces, but does not remove, the effect of missed clouds and haze.</li>
+            <li>A 10 m pixel often mixes trees, roofs and roads, and NDVI saturates in dense vegetation.</li>
+            <li>The 1:1 000 000 municipality boundary is generalised along the land borders.</li>
+          </ul>
+          <p>Claude (Anthropic) was used as an assisting tool in this project.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Max Åkerblom</span>
+      <span>Contains modified Copernicus Sentinel data (2018, 2025). Boundary: Statistics Finland.</span>
+    </div>
+  </footer>
+
+  <script>
+    // Switches the map image when a button is pressed.
+    const dir = "../assets/img/helsinki-ndvi/";
+    const maps = {
+      change: {
+        file: "helsinki_ndvi_change", w: 1800, h: 1440,
+        alt: "Map of the change in summer NDVI in Helsinki from 2018 to 2025. Most of the city is slightly greener; fields in Haltiala and Viikki are much greener, and Ilmasillantie and Teininpuisto show loss.",
+        caption: "Change in summer NDVI, 2025 minus 2018. Green: greener in 2025. Brown: less vegetation."
+      },
+      y2018: {
+        file: "helsinki_ndvi_2018", w: 1800, h: 1440,
+        alt: "Map of median summer NDVI in Helsinki in 2018. Forests are dark green, the city centre brown.",
+        caption: "Median summer NDVI in 2018, the drought summer."
+      },
+      y2025: {
+        file: "helsinki_ndvi_2025", w: 1800, h: 1440,
+        alt: "Map of median summer NDVI in Helsinki in 2025. Forests are dark green, the city centre brown.",
+        caption: "Median summer NDVI in 2025."
+      },
+      pair: {
+        file: "helsinki_ndvi_2018_vs_2025", w: 1800, h: 816,
+        alt: "Summer NDVI maps of Helsinki for 2018 and 2025 side by side with a shared colour scale.",
+        caption: "2018 and 2025 side by side, on the same colour scale."
+      }
+    };
+
+    const buttons = document.querySelectorAll(".map-switch button");
+    const img = document.getElementById("map-image");
+    const caption = document.getElementById("map-caption");
+    const full = document.getElementById("map-full");
+
+    function show(key) {
+      const m = maps[key];
+      img.src = dir + m.file + ".jpg";
+      img.width = m.w;
+      img.height = m.h;
+      img.alt = m.alt;
+      caption.textContent = m.caption;
+      full.href = dir + m.file + "_full.jpg";
+      buttons.forEach(b => b.setAttribute("aria-selected", b.dataset.map === key ? "true" : "false"));
+    }
+
+    buttons.forEach((b, i) => {
+      b.addEventListener("click", () => show(b.dataset.map));
+      b.addEventListener("keydown", e => {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        const next = (i + (e.key === "ArrowRight" ? 1 : buttons.length - 1)) % buttons.length;
+        buttons[next].focus();
+        show(buttons[next].dataset.map);
+      });
+    });
+  </script>
+</body>
+</html>

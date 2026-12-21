@@ -34,9 +34,8 @@
         <p><a class="button" href="projects/keuruu-flood.html">See the flood susceptibility project</a></p>
       </div>
       <figure class="hero-figure">
-        <img src="assets/img/keuruu/keuruu_combined_detail.jpg"
-             alt="Detail of the combined flood susceptibility map of Keuruu: lakes in blue, more susceptible land in orange and red."
-             width="1600" height="1094">
+        <img src="assets/img/gis_hero.svg"
+             alt="" width="1600" height="1100">
       </figure>
     </section>
 
@@ -66,6 +65,29 @@
             <a href="projects/keuruu-flood.html">Read the project</a>
           </div>
         </article>
+
+        <article class="project-feature">
+          <figure>
+            <a href="projects/helsinki-ndvi.html" tabindex="-1" aria-hidden="true">
+              <img src="assets/img/helsinki-ndvi/helsinki_ndvi_change.jpg"
+                   alt="" width="1800" height="1440" loading="lazy">
+            </a>
+          </figure>
+          <div>
+            <h3><a href="projects/helsinki-ndvi.html">Summer vegetation in Helsinki, 2018 vs 2025</a></h3>
+            <p>A Sentinel-2 NDVI analysis in R comparing the 2018 drought summer with summer 2025, built from median composites of every usable scene with per-pixel cloud masking.</p>
+            <p>Helsinki's median summer NDVI rose from 0.61 to 0.67; the largest local losses were traced to new built-up areas.</p>
+            <ul class="tags" aria-label="Tools and methods">
+              <li>R</li>
+              <li>Sentinel-2</li>
+              <li>Remote sensing</li>
+              <li>Change detection</li>
+              <li>STAC</li>
+              <li>Cartography</li>
+            </ul>
+            <a href="projects/helsinki-ndvi.html">Read the project</a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -83,6 +105,8 @@
             <li>GRASS GIS <span>r.watershed, raster analysis</span></li>
             <li>Whitebox Workflows <span>hydrological terrain analysis</span></li>
             <li>GDAL <span>raster conversion and processing</span></li>
+            <li>R <span>terra, sf, ggplot2, raster workflows</span></li>
+            <li>Remote sensing <span>Sentinel-2, NDVI, change detection</span></li>
             <li>Spatial analysis <span>weighted overlay, validation</span></li>
             <li>Cartography <span>print and web map design</span></li>
           </ul>
@@ -95,9 +119,9 @@
         <h2 id="contact-title">Contact</h2>
         <!-- EDIT: put in your real email, LinkedIn and GitHub addresses -->
         <ul class="contact-list">
-          <li><a href="mailto:akbm.max@gmail.com">akbm.max@gmail.com</a></li>
+          <li><a href="mailto:akbm.max@gmail.com">Email</a></li>
           <li><a href="https://www.linkedin.com/in/your-profile">LinkedIn</a></li>
-          <li><a href="https://github.com/your-username">GitHub</a></li>
+          <li><a href="https://github.com/makerblom">GitHub</a></li>
         </ul>
       </div>
     </section>
@@ -106,7 +130,7 @@
   <footer class="site-footer">
     <div class="wrap">
       <span>© 2026 Max Åkerblom</span>
-      <span>Maps contain data from the National Land Survey of Finland, SYKE and GTK.</span>
+      <span>Maps contain data from the National Land Survey of Finland, SYKE, GTK and Copernicus Sentinel-2.</span>
     </div>
   </footer>
 </body>
