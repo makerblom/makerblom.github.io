@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Max Åkerblom – GIS portfolio</title>
+  <meta name="description" content="GIS portfolio of Max Åkerblom: spatial analysis, hydrological terrain modelling and cartography with open data.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-name" href="index.html">Max Åkerblom</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-text">
+        <h1 id="hero-title">GIS portfolio</h1>
+        <p class="lead">I'm Max Åkerblom, a geography student. This is my portfolio, showcasing projects in Geographic Information Systems (GIS), geospatial analysis, spatial data visualization, and software development. It highlights practical applications of programming, data processing, mapping, and technical problem-solving.</p>
+        <p><a class="button" href="projects/keuruu-flood.html">See the flood susceptibility project</a></p>
+      </div>
+      <figure class="hero-figure">
+        <img src="assets/img/keuruu/keuruu_combined_detail.jpg"
+             alt="Detail of the combined flood susceptibility map of Keuruu: lakes in blue, more susceptible land in orange and red."
+             width="1600" height="1094">
+      </figure>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <h2 id="projects-title">Projects</h2>
+
+        <article class="project-feature">
+          <figure>
+            <a href="projects/keuruu-flood.html" tabindex="-1" aria-hidden="true">
+              <img src="assets/img/keuruu/keuruu_combined_flood.jpg"
+                   alt="" width="1800" height="1273" loading="lazy">
+            </a>
+          </figure>
+          <div>
+            <h3><a href="projects/keuruu-flood.html">Flood susceptibility in Keuruu</a></h3>
+            <p>A weighted overlay model that ranks every 10 m cell of land in Keuruu, Central Finland, by how prone it is to river and lake flooding and to surface-water flooding.</p>
+            <p>Validated against the official 1/100-year flood map: 99.4% of the flood extent falls in the model's two highest classes.</p>
+            <ul class="tags" aria-label="Tools and methods">
+              <li>QGIS</li>
+              <li>GRASS GIS</li>
+              <li>Whitebox Workflows</li>
+              <li>Hydrological modelling</li>
+              <li>Multi-criteria analysis</li>
+              <li>Cartography</li>
+            </ul>
+            <a href="projects/keuruu-flood.html">Read the project</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="wrap two-col">
+        <div>
+          <h2 id="about-title">About</h2>
+          <p>I am a third-year Geography student at the University of Eastern Finland, minoring in Geoinformatics and Computer Science. My interests include spatial analysis, risk modelling, geospatial data, and programming, particularly workflow automation. I enjoy combining geographical knowledge with computational methods to solve practical problems. Fluent in Finnish, English, and Swedish, I bring strong problem-solving skills, adaptability, and experience working under pressure.</p>
+          <p>My projects use mostly Finnish open data from the National Land Survey, the Finnish Environment Institute (SYKE) and the Geological Survey of Finland.</p>
+        </div>
+        <div>
+          <h3>Tools and skills</h3>
+          <ul class="skill-list">
+            <li>QGIS <span>analysis, layouts, map themes</span></li>
+            <li>GRASS GIS <span>r.watershed, raster analysis</span></li>
+            <li>Whitebox Workflows <span>hydrological terrain analysis</span></li>
+            <li>GDAL <span>raster conversion and processing</span></li>
+            <li>Spatial analysis <span>weighted overlay, validation</span></li>
+            <li>Cartography <span>print and web map design</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <h2 id="contact-title">Contact</h2>
+        <!-- EDIT: put in your real email, LinkedIn and GitHub addresses -->
+        <ul class="contact-list">
+          <li><a href="mailto:akbm.max@gmail.com">akbm.max@gmail.com</a></li>
+          <li><a href="https://www.linkedin.com/in/your-profile">LinkedIn</a></li>
+          <li><a href="https://github.com/your-username">GitHub</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Max Åkerblom</span>
+      <span>Maps contain data from the National Land Survey of Finland, SYKE and GTK.</span>
+    </div>
+  </footer>
+</body>
+</html>

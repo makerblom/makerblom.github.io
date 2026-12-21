@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flood susceptibility in Keuruu – Max Åkerblom</title>
+  <meta name="description" content="A GIS weighted overlay model of river and surface-water flood susceptibility in Keuruu, Finland, validated against SYKE's 1/100-year flood map.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-name" href="../index.html">Max Åkerblom</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html#projects" aria-current="page">Projects</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap project-head">
+      <div>
+        <p class="breadcrumb"><a href="../index.html#projects">Projects</a></p>
+        <h1>Flood susceptibility in Keuruu</h1>
+        <p class="lead">Ranking every 10 m cell of land in Keuruu, Central Finland, from very low to very high flood susceptibility, with river and lake flooding and surface-water flooding modelled separately.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Study area</dt><dd>Keuruu municipality, 1,431 km²</dd></div>
+        <div><dt>Method</dt><dd>Weighted overlay of eight terrain, hydrology, land cover and soil factors</dd></div>
+        <div><dt>Tools</dt><dd>QGIS, GRASS GIS, Whitebox Workflows, GDAL</dd></div>
+        <div><dt>Data</dt><dd>NLS, SYKE and GTK open data</dd></div>
+      </dl>
+    </div>
+
+    <!-- Map viewer: three buttons switch the map image -->
+    <section class="wrap map-viewer" aria-label="Maps">
+      <div class="map-switch" role="tablist" aria-label="Choose a map">
+        <button type="button" role="tab" aria-selected="true" aria-controls="map-panel" data-map="river">River flooding</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="map-panel" data-map="surface">Surface water</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="map-panel" data-map="combined">Combined</button>
+      </div>
+      <figure class="map-frame" id="map-panel" role="tabpanel">
+        <img id="map-image"
+             src="../assets/img/keuruu/keuruu_river_flood.jpg"
+             alt="River flood susceptibility map of Keuruu. High classes follow lake shores and valley floors."
+             width="1800" height="1273">
+        <figcaption>
+          <span id="map-caption">River and lake flood susceptibility. 16% of the land is high or very high.</span>
+          <a id="map-full" href="../assets/img/keuruu/keuruu_river_flood_full.jpg" target="_blank" rel="noopener">View full resolution</a>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="section" aria-labelledby="results-title">
+      <div class="wrap">
+        <h2 id="results-title">Key results</h2>
+        <dl class="results">
+          <div><dt>16%</dt><dd>of the land is high or very high for river and lake flooding</dd></div>
+          <div><dt>2%</dt><dd>is high or very high for surface-water flooding, mostly in the town centre</dd></div>
+          <div><dt>99.4%</dt><dd>of SYKE's 1/100-year flood extent falls in the two highest river classes</dd></div>
+          <div><dt>89.5%</dt><dd>or more of the flood extent stays in the high classes under alternative weightings</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="approach-title">
+      <div class="wrap prose-grid">
+        <h2 id="approach-title">Approach</h2>
+        <div>
+          <p>All data are open Finnish datasets: the National Land Survey's 10 m elevation model and Topographic Database, SYKE's CORINE land cover, and GTK's soil map. Each factor was rescaled to a common 1–5 susceptibility scale and combined by weighted sum.</p>
+          <div class="table-scroll">
+            <table>
+              <caption>Factors and weights in each model</caption>
+              <thead>
+                <tr><th scope="col">Model</th><th scope="col">Factors and weights</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">River flooding</th><td>HAND 35%, distance to watercourses 30%, flow accumulation 20%, slope 15%</td></tr>
+                <tr><th scope="row">Surface-water flooding</th><td>Land cover 30%, flow accumulation 25%, topographic wetness index 20%, slope 15%, soil 10%</td></tr>
+                <tr><th scope="row">Combined</th><td>50% river + 50% surface water</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Three steps made the difference:</p>
+          <ul>
+            <li><strong>A catchment-sized elevation model.</strong> The DEM was extended to 24 map sheets until no water flowed into Keuruu's land from outside the analysis area.</li>
+            <li><strong>Stream burning.</strong> Mapped streams were lowered 2 m in the DEM, so modelled water passes road embankments where culverts are missing.</li>
+            <li><strong>Flow-path HAND.</strong> A quick straight-line version of height above nearest drainage gave false zero values in 5.7% of the land. Following actual flow paths cut this to 0.8%.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="validation-title">
+      <div class="wrap prose-grid">
+        <h2 id="validation-title">Validation</h2>
+        <div>
+          <p>SYKE has mapped 1/100-year flood zones only around the town centre, so the river model was tested inside that area (33.6 km² of land), counting only flooded depth classes. A frequency ratio above 1 means floods are concentrated in that class.</p>
+          <div class="table-scroll">
+            <table>
+              <caption>River model classes against the 1/100-year flood extent</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Class</th>
+                  <th scope="col" class="num">Share of flooded land</th>
+                  <th scope="col" class="num">Share of mapped land</th>
+                  <th scope="col" class="fr-cell">Frequency ratio</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Very low and low</th><td class="num">0%</td><td class="num">65.0%</td><td><div class="fr-bar"><span style="width:0"></span><b>0.00</b></div></td></tr>
+                <tr><th scope="row">Moderate</th><td class="num">0.6%</td><td class="num">17.3%</td><td><div class="fr-bar"><span style="width:0.5%"></span><b>0.04</b></div></td></tr>
+                <tr><th scope="row">High</th><td class="num">93.4%</td><td class="num">16.9%</td><td><div class="fr-bar"><span style="width:62%"></span><b>5.52</b></div></td></tr>
+                <tr><th scope="row">Very high</th><td class="num">6.0%</td><td class="num">0.8%</td><td><div class="fr-bar"><span style="width:84%"></span><b>7.45</b></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The frequency ratio rises steadily with the class, as a working susceptibility model should. The surface-water model could not be validated, because no observed pluvial flood data exist for Keuruu.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="learned-title">
+      <div class="wrap two-col">
+        <div>
+          <h2 id="learned-title">What I learned</h2>
+          <ul>
+            <li><strong>Check every step with numbers.</strong> Null counts, min/max values and class shares caught a DEM too small for its catchments, hidden NoData values and a reversed reclassification.</li>
+            <li><strong>Measure an approximation before trusting it.</strong> Counting zero values exposed the straight-line HAND's 5.7% error.</li>
+            <li><strong>Keep validation independent.</strong> A higher HAND weight scored even better, but tuning weights to the test data would have made the validation circular.</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Limitations</h2>
+          <ul>
+            <li>The maps show relative susceptibility, not water depths or return periods, and do not replace official flood hazard maps.</li>
+            <li>The 10 m DEM misses ditches and culverts; land cover (20 m) and soil (1:200 000) data are coarse.</li>
+            <li>Validation covers one return period in a 33.6 km² area, and SYKE's maps share elevation data with this model.</li>
+          </ul>
+          <!-- EDIT: add a link to the full report PDF when you have exported it, e.g.
+          <p><a href="../assets/docs/keuruu_flood_full_report.pdf">Full report (PDF)</a></p> -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Max Åkerblom</span>
+      <span>Maps contain data from the National Land Survey of Finland, SYKE and GTK.</span>
+    </div>
+  </footer>
+
+  <script>
+    // Switches the map image when a button is pressed.
+    const maps = {
+      river: {
+        src: "../assets/img/keuruu/keuruu_river_flood.jpg",
+        full: "../assets/img/keuruu/keuruu_river_flood_full.jpg",
+        alt: "River flood susceptibility map of Keuruu. High classes follow lake shores and valley floors.",
+        caption: "River and lake flood susceptibility. 16% of the land is high or very high."
+      },
+      surface: {
+        src: "../assets/img/keuruu/keuruu_surface_flood.jpg",
+        full: "../assets/img/keuruu/keuruu_surface_flood_full.jpg",
+        alt: "Surface-water flood susceptibility map of Keuruu with a detailed view of the town centre.",
+        caption: "Surface-water flood susceptibility. High classes cluster in built-up areas; see the town centre view."
+      },
+      combined: {
+        src: "../assets/img/keuruu/keuruu_combined_flood.jpg",
+        full: "../assets/img/keuruu/keuruu_combined_flood_full.jpg",
+        alt: "Combined flood susceptibility map of Keuruu, averaging the river and surface-water models.",
+        caption: "Combined index (50/50). Averaging smooths the extremes of both models."
+      }
+    };
+
+    const buttons = document.querySelectorAll(".map-switch button");
+    const img = document.getElementById("map-image");
+    const caption = document.getElementById("map-caption");
+    const full = document.getElementById("map-full");
+
+    function show(key) {
+      const m = maps[key];
+      img.src = m.src;
+      img.alt = m.alt;
+      caption.textContent = m.caption;
+      full.href = m.full;
+      buttons.forEach(b => b.setAttribute("aria-selected", b.dataset.map === key ? "true" : "false"));
+    }
+
+    buttons.forEach((b, i) => {
+      b.addEventListener("click", () => show(b.dataset.map));
+      b.addEventListener("keydown", e => {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        const next = (i + (e.key === "ArrowRight" ? 1 : buttons.length - 1)) % buttons.length;
+        buttons[next].focus();
+        show(buttons[next].dataset.map);
+      });
+    });
+  </script>
+</body>
+</html>
