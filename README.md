@@ -14,10 +14,13 @@ Portfolio of GIS, remote sensing and cartography projects made with open data.
 
 ## Tools and skills
 
-- **GIS:** QGIS, ArcGIS Pro, GRASS GIS, Whitebox Workflows, GDAL
-- **Remote sensing:** satellite and drone imagery, NDVI, land use change, Agisoft
-- **Programming and data:** R, Python, statistics
-- **Cartography:** thematic maps, map layout and design
+- **QGIS and ArcGIS Pro:** spatial analysis, data editing, map layouts
+- **GRASS GIS, Whitebox, GDAL:** terrain and hydrological analysis
+- **R:** spatial data, statistics, visualisation
+- **Python:** programming, data processing
+- **Remote sensing:** satellite and drone imagery, image classification, change detection
+- **Spatial analysis:** site selection, network analysis, hotspots
+- **Cartography:** thematic maps, map design
 
 ## About the site
 
