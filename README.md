@@ -8,9 +8,11 @@ Static site for GitHub Pages. No build step: plain HTML, CSS and a few lines of 
 index.html                      Home: intro, projects, about, contact
 projects/keuruu-flood.html      Flood susceptibility project page
 projects/helsinki-ndvi.html     Helsinki NDVI project page
+projects/helsinki-green-access.html  Helsinki green space access project page
 assets/css/style.css            All styles; colours are variables at the top
 assets/img/keuruu/              Map images (web JPGs + full-resolution JPGs)
 assets/img/helsinki-ndvi/       Map images for the NDVI project
+assets/img/helsinki-green/      Map images for the green space project
 .nojekyll                       Tells GitHub Pages to serve files as they are
 ```
 

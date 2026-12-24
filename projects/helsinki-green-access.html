@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Access to green space in Helsinki – Max Åkerblom</title>
+  <meta name="description" content="A QGIS network analysis of how many Helsinki residents can walk to a green space within 300, 500 and 1,000 metres.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-name" href="../index.html">Max Åkerblom</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html#projects" aria-current="page">Projects</a></li>
+          <li><a href="../index.html#about">About</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap project-head">
+      <div>
+        <p class="breadcrumb"><a href="../index.html#projects">Projects</a></p>
+        <h1>Access to green space in Helsinki</h1>
+        <p class="lead">Measuring how far Helsinki residents walk to the nearest green space along real streets and paths, and finding the districts where a large one is out of reach.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Study area</dt><dd>Helsinki, 679,161 residents in 2,099 grid squares</dd></div>
+        <div><dt>Method</dt><dd>Network analysis with walking distances of 300, 500 and 1,000 m</dd></div>
+        <div><dt>Tools</dt><dd>QGIS 4, QuickOSM, SQL</dd></div>
+        <div><dt>Data</dt><dd>City of Helsinki, HSY population grid 2025, OpenStreetMap</dd></div>
+      </dl>
+    </div>
+
+    <!-- Map viewer: buttons switch the map image -->
+    <section class="wrap map-viewer" aria-label="Maps">
+      <div class="map-switch" role="tablist" aria-label="Choose a map">
+        <button type="button" role="tab" aria-selected="true" aria-controls="map-panel" data-map="city">Whole city</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="map-panel" data-map="inner">Inner city</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="map-panel" data-map="districts">Districts</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="map-panel" data-map="green">Green spaces</button>
+      </div>
+      <figure class="map-frame" id="map-panel" role="tabpanel">
+        <img id="map-image"
+             src="../assets/img/helsinki-green/helsinki_green_city.jpg"
+             alt="Map of Helsinki showing walking distance to a green space of 10 hectares or more. Most of the city is within 300 metres; Jätkäsaari, Katajanokka and Suomenlinna are over 1,000 metres away."
+             width="1800" height="1273">
+        <figcaption>
+          <span id="map-caption">Walking distance to a large green space. White squares are more than 1,000 m away.</span>
+          <a id="map-full" href="../assets/img/helsinki-green/helsinki_green_city_full.jpg" target="_blank" rel="noopener">View full resolution</a>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="section" aria-labelledby="results-title">
+      <div class="wrap">
+        <h2 id="results-title">Key results</h2>
+        <dl class="results">
+          <div><dt>97.9%</dt><dd>of residents have some green space within 300 m</dd></div>
+          <div><dt>65.6%</dt><dd>have a large one, 10 ha or more, within 300 m</dd></div>
+          <div><dt>81.5%</dt><dd>have a large one within 500 m</dd></div>
+          <div><dt>126,000</dt><dd>people do not have a large one within 500 m</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="findings-title">
+      <div class="wrap prose-grid">
+        <h2 id="findings-title">Who lives far from a large green space</h2>
+        <div>
+          <p>Almost everyone in Helsinki lives close to some green space. Large green spaces are less evenly spread, and most of the areas without one nearby are in the inner city.</p>
+          <div class="table-scroll">
+            <table>
+              <caption>Share of residents who can reach a green space, by walking distance and size</caption>
+              <thead>
+                <tr><th scope="col">Walking distance</th><th scope="col" class="num">Any size</th><th scope="col" class="num">1.5 ha or more</th><th scope="col" class="num">10 ha or more</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">300 m</th><td class="num">97.9%</td><td class="num">85.9%</td><td class="num">65.6%</td></tr>
+                <tr><th scope="row">500 m</th><td class="num">99.8%</td><td class="num">95.9%</td><td class="num">81.5%</td></tr>
+                <tr><th scope="row">1,000 m</th><td class="num">99.9%</td><td class="num">99.8%</td><td class="num">93.7%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <caption>Districts with the most residents without a large green space within 500 m</caption>
+              <thead>
+                <tr><th scope="col">District</th><th scope="col" class="num">Residents without</th><th scope="col" class="num">Share with 10 ha within 500 m</th><th scope="col" class="num">Share with 1.5 ha within 300 m</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Jätkäsaari</th><td class="num">15,823</td><td class="num">0%</td><td class="num">100%</td></tr>
+                <tr><th scope="row">Kamppi</th><td class="num">12,261</td><td class="num">0%</td><td class="num">10.7%</td></tr>
+                <tr><th scope="row">Torkkelinmäki</th><td class="num">7,986</td><td class="num">0%</td><td class="num">20.9%</td></tr>
+                <tr><th scope="row">Punavuori</th><td class="num">6,729</td><td class="num">25.5%</td><td class="num">100%</td></tr>
+                <tr><th scope="row">Vilhonvuori</th><td class="num">5,833</td><td class="num">12.1%</td><td class="num">62.7%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The districts are not all alike. In Jätkäsaari everyone has a green space of at least 1.5 ha within 300 m, but no large one within 1 km. In Kamppi even a medium-sized green space is out of reach for most residents.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="approach-title">
+      <div class="wrap prose-grid">
+        <h2 id="approach-title">Approach</h2>
+        <div>
+          <p>People walk along streets and paths, not in straight lines, so distances were measured along the walking network.</p>
+          <ul>
+            <li><strong>Choosing the green spaces.</strong> The city's register of public areas also includes railway land, allotments and boat harbours. I kept the types where anyone can walk in and spend time. Areas less than 20 m apart were merged, which turned 4,056 pieces into 854 green spaces.</li>
+            <li><strong>Starting from homes.</strong> Population comes in 250 m squares. Instead of the middle of each square, I started from the average location of its homes, weighted by the number of dwellings.</li>
+            <li><strong>Building the network.</strong> Walkable streets and paths came from OpenStreetMap. The network continues 1 km past the city border, so that routes can cross it.</li>
+            <li><strong>Measuring access.</strong> QGIS traced every route up to 300, 500 and 1,000 m from each start point. I then found the largest green space each one reached and counted the residents.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="learned-title">
+      <div class="wrap two-col">
+        <div>
+          <h2 id="learned-title">What I learned</h2>
+          <ul>
+            <li><strong>Question results that look wrong.</strong> My first results said that about 17,000 people had no green space within 1 km. Their start points were on courtyard paths that were not connected to the streets in the data. I removed the loose paths and recalculated those points.</li>
+            <li><strong>Size changes the answer.</strong> Counting any green space makes Helsinki look almost equal. The differences only appear when the size is taken into account.</li>
+            <li><strong>Definitions matter.</strong> Deciding what counts as a green space shaped the results, so I checked the unclear types on the map before choosing.</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Limitations</h2>
+          <ul>
+            <li>Green spaces in Espoo, Vantaa and Sipoo are not included, so areas near the border may look worse than they are.</li>
+            <li>Hietaniemi cemetery and the former Malmi airport were left out, which may affect the areas around them. Santahamina's forests are not in the city's register.</li>
+            <li>Some large green spaces are narrow strips joined together, not single parks, and some nature reserves include water.</li>
+            <li>Everyone in a 250 m square gets the same result, and squares with very few residents are missing from the data.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Max Åkerblom</span>
+      <span>Data: City of Helsinki and HSY (CC BY 4.0), © OpenStreetMap contributors. Background map: Esri.</span>
+    </div>
+  </footer>
+
+  <script>
+    // Switches the map image when a button is pressed.
+    const dir = "../assets/img/helsinki-green/";
+    const maps = {
+      city: {
+        file: "helsinki_green_city", w: 1800, h: 1273,
+        alt: "Map of Helsinki showing walking distance to a green space of 10 hectares or more. Most of the city is within 300 metres; Jätkäsaari, Katajanokka and Suomenlinna are over 1,000 metres away.",
+        caption: "Walking distance to a large green space. White squares are more than 1,000 m away."
+      },
+      inner: {
+        file: "helsinki_green_inner_city", w: 1800, h: 1273,
+        alt: "Map of inner Helsinki. A band from Jätkäsaari through Kamppi to Katajanokka is far from a large green space, although smaller green spaces are visible there.",
+        caption: "The inner city, where most of the gaps are. Smaller green spaces exist, but no large ones are close."
+      },
+      districts: {
+        file: "helsinki_green_districts", w: 1800, h: 1273,
+        alt: "Map of Helsinki districts by share of residents with a large green space within 500 metres. Most districts are above 75 percent; Jätkäsaari, Kamppi and other central districts are under 25 percent.",
+        caption: "Share of residents in each district with a large green space within 500 m."
+      },
+      green: {
+        file: "helsinki_green_green_spaces", w: 1800, h: 1273,
+        alt: "Map of public green spaces in Helsinki in three size classes. Large ones surround the city centre, which has mostly small ones.",
+        caption: "The 854 green spaces by size. 82 of them are 10 ha or more."
+      }
+    };
+
+    const buttons = document.querySelectorAll(".map-switch button");
+    const img = document.getElementById("map-image");
+    const caption = document.getElementById("map-caption");
+    const full = document.getElementById("map-full");
+
+    function show(key) {
+      const m = maps[key];
+      img.src = dir + m.file + ".jpg";
+      img.width = m.w;
+      img.height = m.h;
+      img.alt = m.alt;
+      caption.textContent = m.caption;
+      full.href = dir + m.file + "_full.jpg";
+      buttons.forEach(b => b.setAttribute("aria-selected", b.dataset.map === key ? "true" : "false"));
+    }
+
+    buttons.forEach((b, i) => {
+      b.addEventListener("click", () => show(b.dataset.map));
+      b.addEventListener("keydown", e => {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        const next = (i + (e.key === "ArrowRight" ? 1 : buttons.length - 1)) % buttons.length;
+        buttons[next].focus();
+        show(buttons[next].dataset.map);
+      });
+    });
+  </script>
+</body>
+</html>
